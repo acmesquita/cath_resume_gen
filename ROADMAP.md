@@ -83,9 +83,11 @@ Concluir **antes** das funcionalidades de produto específicas do currículo.
 
 ## Fase 6 — Verificação final do MVP
 
-- [ ] Testes manuais ou automatizados cobrindo BR-1, BR-2, BR-3 e FRs críticos.
-- [ ] Revisão de I18n das telas principais.
-- [ ] Documentar decisão: **PDF download conta como `ResumeView`?** (sim/não).
+- [x] Testes manuais ou automatizados cobrindo BR-1, BR-2, BR-3 e FRs críticos.
+- [x] Revisão de I18n das telas principais.
+- [x] Documentar decisão: **PDF download conta como `ResumeView`?** → **Não** (apenas carga HTML pública conta; ver [README.md](README.md) em “Público (visitante)” e nota em métricas admin).
+
+**Nota:** Testes automatizados em `test/` (fixtures `resumes`, `resume_layouts`; model, integração, policy). Locale `pt-BR` cobre painel, erros 403, admin usuários, ações comuns e telas já traduzidas.
 
 ---
 

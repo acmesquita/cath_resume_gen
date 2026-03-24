@@ -4,6 +4,22 @@ pt-BR:
     name: "Cath Resume Gen"
     name_short: "CathResume"
 
+  pundit:
+    not_authorized: "Você não tem permissão para esta ação."
+
+  errors:
+    forbidden:
+      title: "Acesso negado"
+      body: "Você não tem permissão para ver esta página."
+      back: "Voltar ao painel"
+
+  actions:
+    show: "Ver"
+    edit: "Editar"
+    back: "Voltar"
+    destroy: "Excluir"
+    cancel: "Cancelar"
+
   resumes:
     edit:
       title: "Editar currículo"
@@ -38,16 +54,70 @@ pt-BR:
       download_pdf: "Baixar PDF"
 
   dashboard:
+    page_title: "Painel"
+    welcome: "Olá, %{name}"
+    subtitle: "Visão geral e atalhos."
+    tip: "Dica: complete seu currículo para publicar quando estiver pronto."
     nav:
+      menu: "Menu"
+      others: "Outros"
+      dashboard: "Painel"
+      users: "Usuários"
       layouts: "Layouts"
       resume: "Meu currículo"
       metrics: "Métricas"
+      sign_out: "Sair"
     status:
+      active: "Status"
+      active_title: "Conta ativa"
+      active_sub: "Sessão iniciada"
+      profile: "Perfil"
+      profile_title: "Currículo"
+      profile_sub: "Próxima fase"
       profile_sub_ready: "Edite seu currículo e a visibilidade"
+      visibility: "Visibilidade"
+      visibility_title: "Controle por campo"
+      visibility_sub: "Visibilidade por campo"
+      pdf: "Exportar"
+      pdf_title: "Paridade PDF"
+      pdf_sub: "Igual à visão pública"
+    key_metrics:
+      title: "Métricas principais (últimos 30 dias)"
+      view_detailed: "Ver métricas detalhadas"
+    metrics:
+      profile_views: "Visualizações do perfil"
+      edits: "Edições"
+      published: "Publicado"
+      soon: "Em breve"
+      exports: "Exportações PDF"
     actions:
+      edit_resume: "Editar currículo"
       view_resume: "Ver currículo"
+      preview: "Prévia (em breve)"
+      account: "Conta"
+      help: "Ajuda"
 
   admin:
+    users:
+      title: "Usuários"
+      new: "Novo usuário"
+      edit: "Editar usuário"
+      table:
+        email: "E-mail"
+        role: "Papel"
+        created: "Criado"
+        actions: "Ações"
+      show:
+        title: "Usuário"
+      form:
+        password_hint: "Deixe em branco para manter a senha atual"
+      flash:
+        created: "Usuário criado."
+        updated: "Usuário atualizado."
+        destroyed: "Usuário removido."
+        cannot_delete_self: "Você não pode excluir sua própria conta."
+        cannot_delete_last_admin: "Não é possível excluir o último admin."
+        destroy_failed: "Não foi possível remover o usuário."
     resume_layouts:
       title: "Layouts de currículo"
       new: "Novo layout"
@@ -97,6 +167,11 @@ pt-BR:
         resume_layout_id: "Layout"
         field_values: "Valores dos campos"
         field_visibility: "Visibilidade dos campos"
+      user:
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação da senha"
+        role: "Papel"
       resume_layout:
         name: "Nome"
         description: "Descrição"

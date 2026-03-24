@@ -1,0 +1,25 @@
+# frozen_string_literal: true
+
+guest_resume:
+  user: one
+  resume_layout: default
+  slug: guest-one
+  published: true
+  field_values:
+    public_field: hello
+    secret_field: confidential
+  field_visibility:
+    public_field: true
+    secret_field: false
+
+admin_draft:
+  user: two
+  resume_layout: default
+  slug: admin-draft
+  published: false
+  field_values:
+    public_field: admin-note
+    secret_field: hidden-admin
+  field_visibility:
+    public_field: true
+    secret_field: true

@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+default:
+  name: Default layout
+  description: Fixture layout for tests
+  active: true
+  schema:
+    fields:
+      - key: public_field
+        label: Public Label
+        type: text
+      - key: secret_field
+        label: Secret Label
+        type: text

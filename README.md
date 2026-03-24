@@ -91,6 +91,10 @@ Este repositório segue o bootstrap descrito em [.agents/rails-project-bootstrap
 
 ---
 
+## Decisões registradas (MVP)
+
+- **PDF e `ResumeView`:** download/visualização em PDF **não** incrementa contagem de `ResumeView` (só a página HTML pública, excluindo dono e admin). Detalhe em “Público (visitante)” acima.
+
 ## Documentação adicional
 
 - [ARQUITETURA.md](ARQUITETURA.md) — decisões arquiteturais.
