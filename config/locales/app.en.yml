@@ -4,12 +4,37 @@ en:
     name_short: "CathResume"
 
   activerecord:
+    models:
+      resume_layout:
+        one: "Resume layout"
+        other: "Resume layouts"
     attributes:
+      resume_layout:
+        name: "Name"
+        description: "Description"
+        active: "Active"
+        schema: "Schema"
+        schema_raw: "Schema (JSON)"
       user:
         email: "Email"
         password: "Password"
         password_confirmation: "Password confirmation"
         role: "Role"
+    errors:
+      models:
+        resume_layout:
+          attributes:
+            schema:
+              invalid_json: "must be valid JSON"
+              invalid_structure: "must be a JSON object"
+              fields_must_be_array: "must include a \"fields\" array"
+              fields_empty: "\"fields\" must include at least one field definition"
+              field_must_be_object: "field %{index} must be a JSON object"
+              field_key_blank: "field %{index}: key can't be blank"
+              field_key_invalid: "field %{index}: key must start with a letter and contain only lowercase letters, numbers, and underscores"
+              field_key_duplicate: "duplicate field key \"%{key}\""
+              field_label_blank: "field %{index}: label can't be blank"
+              field_type_invalid: "field %{index}: type must be one of %{types}"
 
   pundit:
     not_authorized: "You are not authorized to perform this action."
@@ -30,6 +55,7 @@ en:
       others: "Others"
       dashboard: "Dashboard"
       users: "Users"
+      layouts: "Layouts"
       sign_out: "Log out"
     status:
       active: "Status"
@@ -80,3 +106,34 @@ en:
         cannot_delete_self: "You cannot delete your own account."
         cannot_delete_last_admin: "Cannot delete the last admin."
         destroy_failed: "Could not remove the user."
+    resume_layouts:
+      title: "Resume layouts"
+      new: "New layout"
+      new_title: "New resume layout"
+      edit: "Edit layout"
+      edit_title: "Edit resume layout"
+      active_yes: "Yes"
+      active_no: "No"
+      confirm_destroy: "Delete this layout? This cannot be undone."
+      table:
+        name: "Name"
+        active: "Active"
+        updated: "Updated"
+        actions: "Actions"
+      show:
+        title: "Resume layout"
+        schema: "Schema (JSON)"
+      form:
+        schema_label: "Schema (JSON)"
+        schema_hint: "Provide a JSON object with a \"fields\" array. Each field needs key, label, and type (text, textarea, email, url, date, number). Optional \"required\" boolean is allowed."
+      flash:
+        created: "Layout created."
+        updated: "Layout updated."
+        destroyed: "Layout removed."
+
+  actions:
+    show: "View"
+    edit: "Edit"
+    back: "Back"
+    destroy: "Delete"
+    cancel: "Cancel"

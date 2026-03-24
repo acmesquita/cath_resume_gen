@@ -43,10 +43,10 @@ Concluir **antes** das funcionalidades de produto específicas do currículo.
 
 | # | Entrega |
 |---|---------|
-| 3.1 | Migration `resume_layouts` (`name`, `description`, `schema` jsonb, `active`) |
-| 3.2 | Model `ResumeLayout` + validação estrutural do `schema` |
-| 3.3 | `Admin::ResumeLayoutsController` + views CRUD + `ResumeLayoutPolicy` (só admin) |
-| 3.4 | Link “Layouts” na sidebar admin |
+| 3.1 | [x] Migration `resume_layouts` (`name`, `description`, `schema` jsonb, `active`) |
+| 3.2 | [x] Model `ResumeLayout` + validação estrutural do `schema` |
+| 3.3 | [x] `Admin::ResumeLayoutsController` + views CRUD + `ResumeLayoutPolicy` (só admin) |
+| 3.4 | [x] Link “Layouts” na sidebar admin |
 
 **Checkpoint**: Admin cria/edita layout com `schema` válido; layout inativo não aparece para escolha do profissional (quando Fase 4 existir).
 

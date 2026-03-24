@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   root "dashboard#show"
 
   namespace :admin do
+    resources :resume_layouts
     resources :users
   end
 

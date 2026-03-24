@@ -1,0 +1,21 @@
+<% content_for :title, t("admin.resume_layouts.show.title") %>
+<%= render "shared/dashboard/page_header", title: @resume_layout.name, subtitle: @resume_layout.description.presence %>
+<dl class="max-w-xl space-y-2 rounded-xl border border-slate-200 bg-white p-6 text-sm">
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("admin.resume_layouts.table.active") %></dt>
+    <dd class="font-medium text-slate-900"><%= @resume_layout.active? ? t("admin.resume_layouts.active_yes") : t("admin.resume_layouts.active_no") %></dd>
+  </div>
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("admin.resume_layouts.table.updated") %></dt>
+    <dd class="text-slate-700"><%= l(@resume_layout.updated_at, format: :long) %></dd>
+  </div>
+</dl>
+<div class="mt-6 max-w-3xl rounded-xl border border-slate-200 bg-slate-50 p-4">
+  <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><%= t("admin.resume_layouts.show.schema") %></p>
+  <pre class="overflow-x-auto text-xs text-slate-800"><%= JSON.pretty_generate(@resume_layout.schema) %></pre>
+</div>
+<div class="mt-6 flex flex-wrap gap-4">
+  <%= link_to t("admin.resume_layouts.edit"), edit_admin_resume_layout_path(@resume_layout), class: "rounded-lg border border-brand-accent px-4 py-2 text-sm font-semibold text-brand-accent" %>
+  <%= button_to t("actions.destroy", default: "Delete"), admin_resume_layout_path(@resume_layout), method: :delete, form: { data: { turbo_confirm: t("admin.resume_layouts.confirm_destroy") } }, class: "cursor-pointer rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50" %>
+  <%= link_to t("actions.back", default: "Back"), admin_resume_layouts_path, class: "text-slate-600 hover:underline" %>
+</div>

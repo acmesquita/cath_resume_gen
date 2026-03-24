@@ -3,3 +3,61 @@ pt-BR:
   app:
     name: "Cath Resume Gen"
     name_short: "CathResume"
+
+  dashboard:
+    nav:
+      layouts: "Layouts"
+
+  admin:
+    resume_layouts:
+      title: "Layouts de currículo"
+      new: "Novo layout"
+      new_title: "Novo layout de currículo"
+      edit: "Editar layout"
+      edit_title: "Editar layout de currículo"
+      active_yes: "Sim"
+      active_no: "Não"
+      confirm_destroy: "Excluir este layout? Não dá para desfazer."
+      table:
+        name: "Nome"
+        active: "Ativo"
+        updated: "Atualizado"
+        actions: "Ações"
+      show:
+        title: "Layout de currículo"
+        schema: "Schema (JSON)"
+      form:
+        schema_label: "Schema (JSON)"
+        schema_hint: "Informe um objeto JSON com um array \"fields\". Cada campo precisa de key, label e type (text, textarea, email, url, date, number). O boolean opcional \"required\" é permitido."
+      flash:
+        created: "Layout criado."
+        updated: "Layout atualizado."
+        destroyed: "Layout removido."
+
+  activerecord:
+    models:
+      resume_layout:
+        one: "Layout de currículo"
+        other: "Layouts de currículo"
+    attributes:
+      resume_layout:
+        name: "Nome"
+        description: "Descrição"
+        active: "Ativo"
+        schema: "Schema"
+        schema_raw: "Schema (JSON)"
+    errors:
+      models:
+        resume_layout:
+          attributes:
+            schema:
+              invalid_json: "deve ser JSON válido"
+              invalid_structure: "deve ser um objeto JSON"
+              fields_must_be_array: "deve incluir um array \"fields\""
+              fields_empty: "\"fields\" deve ter pelo menos um campo"
+              field_must_be_object: "campo %{index} deve ser um objeto JSON"
+              field_key_blank: "campo %{index}: key não pode ficar em branco"
+              field_key_invalid: "campo %{index}: key deve começar com letra e conter só letras minúsculas, números e sublinhados"
+              field_key_duplicate: "key duplicada \"%{key}\""
+              field_label_blank: "campo %{index}: label não pode ficar em branco"
+              field_type_invalid: "campo %{index}: type deve ser um de %{types}"

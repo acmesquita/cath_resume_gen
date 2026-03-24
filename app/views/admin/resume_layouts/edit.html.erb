@@ -1,0 +1,3 @@
+<% content_for :title, t("admin.resume_layouts.edit_title") %>
+<%= render "shared/dashboard/page_header", title: t("admin.resume_layouts.edit_title"), subtitle: @resume_layout.name %>
+<%= render "form", resume_layout: @resume_layout %>

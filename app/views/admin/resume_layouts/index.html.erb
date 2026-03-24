@@ -1,0 +1,30 @@
+<% content_for :title, t("admin.resume_layouts.title") %>
+<%= render "shared/dashboard/page_header", title: t("admin.resume_layouts.title"), subtitle: nil %>
+<div class="mb-4">
+  <%= link_to t("admin.resume_layouts.new"), new_admin_resume_layout_path, class: "inline-flex rounded-lg bg-brand-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90" %>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+    <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+      <tr>
+        <th class="px-4 py-3"><%= t("admin.resume_layouts.table.name") %></th>
+        <th class="px-4 py-3"><%= t("admin.resume_layouts.table.active") %></th>
+        <th class="px-4 py-3"><%= t("admin.resume_layouts.table.updated") %></th>
+        <th class="px-4 py-3 text-right"><%= t("admin.resume_layouts.table.actions") %></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      <% @resume_layouts.each do |layout| %>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900"><%= layout.name %></td>
+          <td class="px-4 py-3 text-slate-600"><%= layout.active? ? t("admin.resume_layouts.active_yes") : t("admin.resume_layouts.active_no") %></td>
+          <td class="px-4 py-3 text-slate-500"><%= l(layout.updated_at, format: :short) %></td>
+          <td class="px-4 py-3 text-right">
+            <%= link_to t("actions.show", default: "View"), admin_resume_layout_path(layout), class: "text-brand-accent hover:underline" %>
+            <%= link_to t("actions.edit", default: "Edit"), edit_admin_resume_layout_path(layout), class: "ml-3 text-brand-accent hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

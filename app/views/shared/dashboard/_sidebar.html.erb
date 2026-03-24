@@ -18,6 +18,13 @@
             <% end %>
           </li>
         <% end %>
+        <% if policy(ResumeLayout).index? %>
+          <li>
+            <%= link_to admin_resume_layouts_path, class: "flex items-center gap-2 rounded-lg px-2 py-2 #{request.path.start_with?('/admin/resume_layouts') ? 'bg-sky-50 text-brand-accent font-medium' : 'text-slate-600 hover:bg-slate-50'}" do %>
+              <span><%= t("dashboard.nav.layouts") %></span>
+            <% end %>
+          </li>
+        <% end %>
       </ul>
     </div>
     <div>
