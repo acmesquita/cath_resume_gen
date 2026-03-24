@@ -5,10 +5,20 @@ en:
 
   activerecord:
     models:
+      resume:
+        one: "Resume"
+        other: "Resumes"
       resume_layout:
         one: "Resume layout"
         other: "Resume layouts"
     attributes:
+      resume:
+        slug: "Public URL slug"
+        published: "Published"
+        resume_layout: "Layout"
+        resume_layout_id: "Layout"
+        field_values: "Field values"
+        field_visibility: "Field visibility"
       resume_layout:
         name: "Name"
         description: "Description"
@@ -22,6 +32,21 @@ en:
         role: "Role"
     errors:
       models:
+        resume:
+          attributes:
+            slug:
+              invalid: "may only contain lowercase letters, numbers, and single hyphens between segments"
+            resume_layout_id:
+              inactive: "must be an active layout"
+            field_values:
+              unknown_keys: "contains unsupported keys: %{keys}"
+              required_blank: "%{field} can't be blank"
+              invalid_email: "%{field} is not a valid email"
+              invalid_url: "%{field} is not a valid URL"
+              invalid_date: "%{field} must be a valid ISO date (YYYY-MM-DD)"
+              invalid_number: "%{field} must be a number"
+            field_visibility:
+              unknown_keys: "contains unsupported keys: %{keys}"
         resume_layout:
           attributes:
             schema:
@@ -56,6 +81,7 @@ en:
       dashboard: "Dashboard"
       users: "Users"
       layouts: "Layouts"
+      resume: "My resume"
       sign_out: "Log out"
     status:
       active: "Status"
@@ -64,6 +90,7 @@ en:
       profile: "Profile"
       profile_title: "Resume"
       profile_sub: "Coming in next phase"
+      profile_sub_ready: "Edit your resume and visibility"
       visibility: "Visibility"
       visibility_title: "Field controls"
       visibility_sub: "Per-field visibility"
@@ -81,6 +108,7 @@ en:
       exports: "PDF exports"
     actions:
       edit_resume: "Edit resume"
+      view_resume: "View resume"
       preview: "Preview (soon)"
       account: "Account settings"
       help: "Help"
@@ -130,6 +158,30 @@ en:
         created: "Layout created."
         updated: "Layout updated."
         destroyed: "Layout removed."
+
+  resumes:
+    edit:
+      title: "Edit resume"
+      subtitle: "Choose a layout, fill your fields, and control public visibility."
+    show:
+      title: "My resume"
+      edit: "Edit resume"
+      back_dashboard: "Back to dashboard"
+      visible_yes: "Visible on public profile"
+      visible_no: "Hidden on public profile"
+    form:
+      no_active_layouts: "There are no active layouts yet. Ask an admin to create one before you can save your resume."
+      layout_prompt: "Select a layout"
+      slug_placeholder: "e.g. jane-doe"
+      slug_hint: "Lowercase letters, numbers, and hyphens only. Required when publishing."
+      fields_heading: "Resume fields"
+      required: "Required"
+      visible_on_profile: "Visible on public profile"
+      submit: "Save resume"
+      no_fields_in_layout: "This layout has no fields defined."
+    flash:
+      updated: "Resume saved."
+      create_first: "Create your resume to view this page."
 
   actions:
     show: "View"

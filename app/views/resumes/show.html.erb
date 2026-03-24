@@ -1,0 +1,30 @@
+<% content_for :title, t("resumes.show.title") %>
+<%= render "shared/dashboard/page_header", title: t("resumes.show.title"), subtitle: @resume.resume_layout.name %>
+<div class="mb-6 flex flex-wrap gap-4">
+  <%= link_to t("resumes.show.edit"), edit_resume_path, class: "rounded-lg bg-brand-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90" %>
+  <%= link_to t("resumes.show.back_dashboard"), root_path, class: "text-slate-600 hover:underline" %>
+</div>
+<dl class="mb-8 max-w-xl space-y-2 rounded-xl border border-slate-200 bg-white p-6 text-sm">
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("activerecord.attributes.resume.slug") %></dt>
+    <dd class="font-medium text-slate-900"><%= @resume.slug.presence || "—" %></dd>
+  </div>
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("activerecord.attributes.resume.published") %></dt>
+    <dd class="font-medium text-slate-900"><%= @resume.published? ? t("admin.resume_layouts.active_yes") : t("admin.resume_layouts.active_no") %></dd>
+  </div>
+</dl>
+<div class="space-y-6">
+  <% (@resume.resume_layout.schema["fields"] || []).each do |field| %>
+    <% key = field["key"].to_s %>
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-medium text-slate-900"><%= field["label"] %></h3>
+        <span class="text-xs text-slate-500">
+          <%= @resume.visible_field?(key) ? t("resumes.show.visible_yes") : t("resumes.show.visible_no") %>
+        </span>
+      </div>
+      <p class="mt-2 whitespace-pre-wrap text-sm text-slate-700"><%= (@resume.field_values || {})[key].presence || "—" %></p>
+    </div>
+  <% end %>
+</div>

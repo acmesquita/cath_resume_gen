@@ -6,6 +6,8 @@ class User < ApplicationRecord
 
   enum :role, { guest: 0, admin: 1 }, default: :guest
 
+  has_one :resume, dependent: :destroy
+
   before_validation :assign_default_role, on: :create
 
   private

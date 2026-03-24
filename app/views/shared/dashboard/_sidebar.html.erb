@@ -11,6 +11,11 @@
             <span><%= t("dashboard.nav.dashboard") %></span>
           <% end %>
         </li>
+        <li>
+          <%= link_to edit_resume_path, class: "flex items-center gap-2 rounded-lg px-2 py-2 #{request.path.start_with?('/resume') ? 'bg-sky-50 text-brand-accent font-medium' : 'text-slate-600 hover:bg-slate-50'}" do %>
+            <span><%= t("dashboard.nav.resume") %></span>
+          <% end %>
+        </li>
         <% if policy(User).index? %>
           <li>
             <%= link_to admin_users_path, class: "flex items-center gap-2 rounded-lg px-2 py-2 #{request.path.start_with?('/admin/users') ? 'bg-sky-50 text-brand-accent font-medium' : 'text-slate-600 hover:bg-slate-50'}" do %>

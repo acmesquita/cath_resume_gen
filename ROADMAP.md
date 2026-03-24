@@ -56,11 +56,11 @@ Concluir **antes** das funcionalidades de produto específicas do currículo.
 
 | # | Entrega |
 |---|---------|
-| 4.1 | Migration `resumes` (`user_id` unique, `resume_layout_id`, `slug` unique, `published`, `field_values` jsonb, `field_visibility` jsonb) |
-| 4.2 | Model `Resume` + associações + validações mínimas (`slug`) |
-| 4.3 | Service: validar/salvar `field_values` e `field_visibility` contra o `schema` (BR-1, BR-2) |
-| 4.4 | `ResumesController` (área logada): edit/update/show; uma instância por usuário (lazy create) |
-| 4.5 | Views: formulário dinâmico + toggles de visibilidade por campo |
+| 4.1 | [x] Migration `resumes` (`user_id` unique, `resume_layout_id`, `slug` unique, `published`, `field_values` jsonb, `field_visibility` jsonb) |
+| 4.2 | [x] Model `Resume` + associações + validações mínimas (`slug`) |
+| 4.3 | [x] Service: validar/salvar `field_values` e `field_visibility` contra o `schema` (BR-1, BR-2) |
+| 4.4 | [x] `ResumesController` (área logada): edit/update/show; uma instância por usuário (lazy create) |
+| 4.5 | [x] Views: formulário dinâmico + toggles de visibilidade por campo |
 
 **Checkpoint**: Profissional preenche dados, controla visibilidade, define slug e publicado; apenas um `Resume` por usuário.
 

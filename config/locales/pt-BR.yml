@@ -4,9 +4,38 @@ pt-BR:
     name: "Cath Resume Gen"
     name_short: "CathResume"
 
+  resumes:
+    edit:
+      title: "Editar currículo"
+      subtitle: "Escolha um layout, preencha os campos e controle a visibilidade pública."
+    show:
+      title: "Meu currículo"
+      edit: "Editar currículo"
+      back_dashboard: "Voltar ao painel"
+      visible_yes: "Visível no perfil público"
+      visible_no: "Oculto no perfil público"
+    form:
+      no_active_layouts: "Ainda não há layouts ativos. Peça a um admin para criar um antes de salvar."
+      layout_prompt: "Selecione um layout"
+      slug_placeholder: "ex.: maria-silva"
+      slug_hint: "Só letras minúsculas, números e hífens. Obrigatório ao publicar."
+      fields_heading: "Campos do currículo"
+      required: "Obrigatório"
+      visible_on_profile: "Visível no perfil público"
+      submit: "Salvar currículo"
+      no_fields_in_layout: "Este layout não tem campos definidos."
+    flash:
+      updated: "Currículo salvo."
+      create_first: "Crie seu currículo para ver esta página."
+
   dashboard:
     nav:
       layouts: "Layouts"
+      resume: "Meu currículo"
+    status:
+      profile_sub_ready: "Edite seu currículo e a visibilidade"
+    actions:
+      view_resume: "Ver currículo"
 
   admin:
     resume_layouts:
@@ -36,10 +65,20 @@ pt-BR:
 
   activerecord:
     models:
+      resume:
+        one: "Currículo"
+        other: "Currículos"
       resume_layout:
         one: "Layout de currículo"
         other: "Layouts de currículo"
     attributes:
+      resume:
+        slug: "Slug da URL pública"
+        published: "Publicado"
+        resume_layout: "Layout"
+        resume_layout_id: "Layout"
+        field_values: "Valores dos campos"
+        field_visibility: "Visibilidade dos campos"
       resume_layout:
         name: "Nome"
         description: "Descrição"
@@ -48,6 +87,21 @@ pt-BR:
         schema_raw: "Schema (JSON)"
     errors:
       models:
+        resume:
+          attributes:
+            slug:
+              invalid: "só pode conter letras minúsculas, números e hífens simples entre trechos"
+            resume_layout_id:
+              inactive: "deve ser um layout ativo"
+            field_values:
+              unknown_keys: "contém chaves não permitidas: %{keys}"
+              required_blank: "%{field} não pode ficar em branco"
+              invalid_email: "%{field} não é um e-mail válido"
+              invalid_url: "%{field} não é uma URL válida"
+              invalid_date: "%{field} deve ser uma data ISO válida (AAAA-MM-DD)"
+              invalid_number: "%{field} deve ser um número"
+            field_visibility:
+              unknown_keys: "contém chaves não permitidas: %{keys}"
         resume_layout:
           attributes:
             schema:

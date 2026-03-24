@@ -3,6 +3,8 @@ Rails.application.routes.draw do
 
   root "dashboard#show"
 
+  resource :resume, only: %i[show edit update]
+
   namespace :admin do
     resources :resume_layouts
     resources :users

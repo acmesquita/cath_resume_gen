@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_24_220001) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_24_230001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_220001) do
     t.jsonb "schema", default: {}, null: false
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_resume_layouts_on_active"
+  end
+
+  create_table "resumes", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.jsonb "field_values", default: {}, null: false
+    t.jsonb "field_visibility", default: {}, null: false
+    t.boolean "published", default: false, null: false
+    t.bigint "resume_layout_id", null: false
+    t.string "slug"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["resume_layout_id"], name: "index_resumes_on_resume_layout_id"
+    t.index ["slug"], name: "index_resumes_on_slug", unique: true
+    t.index ["user_id"], name: "index_resumes_on_user_id", unique: true
   end
 
   create_table "users", force: :cascade do |t|
@@ -36,4 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_220001) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "resumes", "resume_layouts"
+  add_foreign_key "resumes", "users"
 end

@@ -1,0 +1,3 @@
+<% content_for :title, t("resumes.edit.title") %>
+<%= render "shared/dashboard/page_header", title: t("resumes.edit.title"), subtitle: t("resumes.edit.subtitle") %>
+<%= render "form", resume: @resume, active_layouts: @active_layouts, schema_fields: @schema_fields %>

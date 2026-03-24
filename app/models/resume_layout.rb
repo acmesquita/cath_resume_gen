@@ -4,6 +4,10 @@ class ResumeLayout < ApplicationRecord
   ALLOWED_FIELD_TYPES = %w[text textarea email url date number].freeze
   FIELD_KEY_PATTERN = /\A[a-z][a-z0-9_]*\z/
 
+  has_many :resumes, dependent: :restrict_with_exception
+
+  scope :active, -> { where(active: true) }
+
   validate :validate_schema_structure, unless: :schema_json_invalid?
 
   before_validation :ensure_schema_hash, unless: :schema_json_invalid?
