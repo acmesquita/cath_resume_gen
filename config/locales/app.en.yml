@@ -82,6 +82,7 @@ en:
       users: "Users"
       layouts: "Layouts"
       resume: "My resume"
+      metrics: "Metrics"
       sign_out: "Log out"
     status:
       active: "Status"
@@ -158,6 +159,19 @@ en:
         created: "Layout created."
         updated: "Layout updated."
         destroyed: "Layout removed."
+    metrics:
+      title: "Metrics"
+      subtitle: "Aggregated usage (admin only)."
+      users_total: "Users (all roles)"
+      users_guest: "Professionals (guest)"
+      views_total: "Resume views (all time)"
+      views_30d: "Resume views (last 30 days)"
+      resume_views_note: "A view is recorded when someone loads the public HTML resume page, excluding the owner and admins. PDF downloads are not counted."
+
+  public:
+    resume:
+      heading: "Resume"
+      download_pdf: "Download PDF"
 
   resumes:
     edit:
@@ -167,6 +181,10 @@ en:
       title: "My resume"
       edit: "Edit resume"
       back_dashboard: "Back to dashboard"
+      view_public: "Open public page"
+      download_pdf: "Download public PDF"
+      public_preview: "Public preview"
+      public_preview_hint: "Same fields and visibility as visitors see on the public page and in the PDF."
       visible_yes: "Visible on public profile"
       visible_no: "Hidden on public profile"
     form:

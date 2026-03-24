@@ -30,6 +30,13 @@
             <% end %>
           </li>
         <% end %>
+        <% if policy(User).manage_metrics? %>
+          <li>
+            <%= link_to admin_metrics_path, class: "flex items-center gap-2 rounded-lg px-2 py-2 #{request.path.start_with?('/admin/metrics') ? 'bg-sky-50 text-brand-accent font-medium' : 'text-slate-600 hover:bg-slate-50'}" do %>
+              <span><%= t("dashboard.nav.metrics") %></span>
+            <% end %>
+          </li>
+        <% end %>
       </ul>
     </div>
     <div>

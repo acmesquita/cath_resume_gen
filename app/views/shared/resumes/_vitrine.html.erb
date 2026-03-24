@@ -1,0 +1,24 @@
+<%# Single source for public HTML + PDF (BR-2 / BR-3). Only fields visible per field_visibility. %>
+<% pdf_mode = local_assigns.fetch(:pdf_mode, false) %>
+<% visible_fields = (resume.resume_layout.schema["fields"] || []).select { |f| resume.visible_field?(f["key"]) } %>
+<% if pdf_mode %>
+  <div class="resume-vitrine">
+    <% visible_fields.each do |field| %>
+      <% key = field["key"].to_s %>
+      <div style="margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;">
+        <h2 style="font-size:1.05rem;font-weight:600;color:#0f172a;margin:0 0 0.35rem;"><%= field["label"] %></h2>
+        <p style="margin:0;color:#334155;white-space:pre-wrap;font-size:0.9rem;line-height:1.5;"><%= (resume.field_values || {})[key].presence || "—" %></p>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="space-y-6">
+    <% visible_fields.each do |field| %>
+      <% key = field["key"].to_s %>
+      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <h2 class="font-display text-lg font-semibold text-slate-900"><%= field["label"] %></h2>
+        <p class="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-700"><%= (resume.field_values || {})[key].presence || "—" %></p>
+      </div>
+    <% end %>
+  </div>
+<% end %>

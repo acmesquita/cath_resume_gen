@@ -6,6 +6,8 @@ class Resume < ApplicationRecord
   belongs_to :user
   belongs_to :resume_layout
 
+  has_many :resume_views, dependent: :delete_all
+
   validates :slug, uniqueness: { allow_blank: true }
   validates :slug, format: { with: SLUG_PATTERN }, allow_blank: true
   validate :slug_present_when_published

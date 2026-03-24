@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_24_230001) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_24_240001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_230001) do
     t.jsonb "schema", default: {}, null: false
     t.datetime "updated_at", null: false
     t.index ["active"], name: "index_resume_layouts_on_active"
+  end
+
+  create_table "resume_views", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "resume_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["resume_id", "created_at"], name: "index_resume_views_on_resume_id_and_created_at"
+    t.index ["resume_id"], name: "index_resume_views_on_resume_id"
   end
 
   create_table "resumes", force: :cascade do |t|
@@ -51,6 +59,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_24_230001) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "resume_views", "resumes"
   add_foreign_key "resumes", "resume_layouts"
   add_foreign_key "resumes", "users"
 end

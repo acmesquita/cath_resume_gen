@@ -1,0 +1,11 @@
+<% content_for :title, @resume.slug.to_s %>
+<div class="mb-8">
+  <h1 class="font-display text-3xl font-bold text-slate-900"><%= t("public.resume.heading") %></h1>
+  <p class="mt-1 text-sm text-slate-500"><%= @resume.slug %></p>
+</div>
+<%= render "shared/resumes/vitrine", resume: @resume, pdf_mode: false %>
+<% if @resume.slug.present? %>
+  <p class="mt-8 text-sm">
+    <%= link_to t("public.resume.download_pdf"), public_resume_path(@resume.slug, format: :pdf), class: "text-brand-accent font-medium hover:underline" %>
+  </p>
+<% end %>

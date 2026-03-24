@@ -12,6 +12,10 @@ pt-BR:
       title: "Meu currículo"
       edit: "Editar currículo"
       back_dashboard: "Voltar ao painel"
+      view_public: "Abrir página pública"
+      download_pdf: "Baixar PDF público"
+      public_preview: "Prévia pública"
+      public_preview_hint: "Mesmos campos e visibilidade que visitantes veem na página pública e no PDF."
       visible_yes: "Visível no perfil público"
       visible_no: "Oculto no perfil público"
     form:
@@ -28,10 +32,16 @@ pt-BR:
       updated: "Currículo salvo."
       create_first: "Crie seu currículo para ver esta página."
 
+  public:
+    resume:
+      heading: "Currículo"
+      download_pdf: "Baixar PDF"
+
   dashboard:
     nav:
       layouts: "Layouts"
       resume: "Meu currículo"
+      metrics: "Métricas"
     status:
       profile_sub_ready: "Edite seu currículo e a visibilidade"
     actions:
@@ -62,6 +72,14 @@ pt-BR:
         created: "Layout criado."
         updated: "Layout atualizado."
         destroyed: "Layout removido."
+    metrics:
+      title: "Métricas"
+      subtitle: "Uso agregado (somente admin)."
+      users_total: "Usuários (todos os papéis)"
+      users_guest: "Profissionais (guest)"
+      views_total: "Visualizações do currículo (total)"
+      views_30d: "Visualizações do currículo (últimos 30 dias)"
+      resume_views_note: "Uma visualização é registrada quando alguém abre a página HTML pública do currículo, exceto o dono e admins. Downloads em PDF não entram na contagem."
 
   activerecord:
     models:

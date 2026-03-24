@@ -70,12 +70,12 @@ Concluir **antes** das funcionalidades de produto específicas do currículo.
 
 | # | Entrega |
 |---|---------|
-| 5.1 | Migration `resume_views` + model `ResumeView` |
-| 5.2 | `Public::ResumesController#show` HTML; policy pública vs preview dono/admin; registrar `ResumeView` (regra: só HTML ou HTML+PDF — documentar) |
-| 5.3 | Partial/presenter único para conteúdo da vitrine (BR-2) |
-| 5.4 | PDF: action + service + gem; paridade BR-3; ajuste Docker se precisar de Chromium |
-| 5.5 | `Admin::MetricsController#index` + policy + métricas (usuários, visualizações, opcional 30 dias) |
-| 5.6 | Link “Métricas” na sidebar admin |
+| 5.1 | [x] Migration `resume_views` + model `ResumeView` |
+| 5.2 | [x] `Public::ResumesController#show` HTML; policy pública vs preview dono/admin; registrar `ResumeView` (regra: só HTML ou HTML+PDF — documentar) |
+| 5.3 | [x] Partial/presenter único para conteúdo da vitrine (BR-2) |
+| 5.4 | [x] PDF: action + service + gem; paridade BR-3; ajuste Docker se precisar de Chromium |
+| 5.5 | [x] `Admin::MetricsController#index` + policy + métricas (usuários, visualizações, opcional 30 dias) |
+| 5.6 | [x] Link “Métricas” na sidebar admin |
 
 **Checkpoint**: URL pública lista só campos visíveis; PDF igual à vitrine; admin vê números agregados.
 

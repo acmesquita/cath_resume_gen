@@ -58,7 +58,7 @@ Este repositório segue o bootstrap descrito em [.agents/rails-project-bootstrap
 ### Público (visitante)
 
 - Ver currículo em **HTML** sem login (`/r/:slug` ou rota equivalente), apenas se `published`.
-- Registrar **visualizações** (`ResumeView`) na carga da página HTML (definir se download de PDF também conta como visualização).
+- Registrar **visualizações** (`ResumeView`) na carga da página **HTML** pública quando o visitante **não** é o dono do currículo nem **admin**. **PDF não conta** como visualização (paridade de conteúdo com a vitrine, métrica só na página HTML).
 - Baixar **PDF** com o mesmo conteúdo da vitrine (`format` PDF ou rota `.pdf`).
 
 ### Admin
