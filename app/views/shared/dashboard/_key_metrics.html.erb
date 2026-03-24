@@ -1,0 +1,13 @@
+<% metrics = local_assigns[:metrics] || [] %>
+<div class="mt-10">
+  <h2 class="font-display text-lg font-bold text-slate-900"><%= t("dashboard.key_metrics.title") %></h2>
+  <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-4">
+    <% metrics.each do |m| %>
+      <div class="rounded-xl border border-slate-100 p-4 <%= m[:bg_class] %>">
+        <p class="text-sm font-medium text-slate-700"><%= m[:label] %></p>
+        <p class="mt-2 text-2xl font-bold text-slate-900"><%= m[:value] %></p>
+      </div>
+    <% end %>
+  </div>
+  <p class="mt-4 text-sm text-blue-600 underline"><%= t("dashboard.key_metrics.view_detailed") %></p>
+</div>

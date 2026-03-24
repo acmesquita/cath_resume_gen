@@ -1,0 +1,30 @@
+<% content_for :title, t("admin.users.title") %>
+<%= render "shared/dashboard/page_header", title: t("admin.users.title"), subtitle: nil %>
+<div class="mb-4">
+  <%= link_to t("admin.users.new"), new_admin_user_path, class: "inline-flex rounded-lg bg-brand-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90" %>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+    <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+      <tr>
+        <th class="px-4 py-3"><%= t("admin.users.table.email") %></th>
+        <th class="px-4 py-3"><%= t("admin.users.table.role") %></th>
+        <th class="px-4 py-3"><%= t("admin.users.table.created") %></th>
+        <th class="px-4 py-3 text-right"><%= t("admin.users.table.actions") %></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      <% @users.each do |user| %>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-900"><%= user.email %></td>
+          <td class="px-4 py-3 text-slate-600"><%= user.role %></td>
+          <td class="px-4 py-3 text-slate-500"><%= l(user.created_at, format: :short) %></td>
+          <td class="px-4 py-3 text-right">
+            <%= link_to t("actions.show", default: "View"), admin_user_path(user), class: "text-brand-accent hover:underline" %>
+            <%= link_to t("actions.edit", default: "Edit"), edit_admin_user_path(user), class: "ml-3 text-brand-accent hover:underline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

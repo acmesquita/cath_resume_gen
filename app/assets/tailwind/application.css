@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-primary: #7ccfff;
+  --color-brand-accent: #2a5f8f;
+  --color-brand-sky: #b2e1ff;
+  --color-brand-mountain-mid: #5a99c7;
+  --color-brand-mountain-light: #87b9dc;
+  --color-brand-surface: #ffffff;
+  --color-brand-muted: #999999;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}

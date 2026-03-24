@@ -1,0 +1,41 @@
+<% content_for :title, t("devise.registrations.new.title") %>
+<div class="flex min-h-screen flex-col">
+  <%= render "shared/login_hero" %>
+  <div class="relative z-10 -mt-12 flex flex-1 flex-col rounded-t-[3rem] bg-brand-surface px-6 pb-10 pt-8 shadow-lg">
+    <div class="mx-auto w-full max-w-sm">
+      <h1 class="font-display text-center text-2xl font-bold uppercase tracking-wide text-brand-accent"><%= t("devise.registrations.new.heading") %></h1>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+        <div>
+          <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-brand-accent"><%= t("activerecord.attributes.user.email") %></label>
+          <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "w-full border-0 bg-transparent text-sm text-slate-800 outline-none ring-0 placeholder:text-brand-muted" %>
+          </div>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-brand-accent"><%= t("activerecord.attributes.user.password") %></label>
+          <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
+            <%= f.password_field :password, autocomplete: "new-password", class: "w-full border-0 bg-transparent text-sm text-slate-800 outline-none ring-0 placeholder:text-brand-muted" %>
+          </div>
+          <% if @minimum_password_length %>
+            <p class="mt-1 text-xs text-brand-muted"><%= t("devise.registrations.new.minimum_password_length", count: @minimum_password_length) %></p>
+          <% end %>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-brand-accent"><%= t("activerecord.attributes.user.password_confirmation") %></label>
+          <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full border-0 bg-transparent text-sm text-slate-800 outline-none ring-0 placeholder:text-brand-muted" %>
+          </div>
+        </div>
+        <div>
+          <%= f.submit t("devise.registrations.new.submit"), class: "w-full cursor-pointer rounded-full bg-brand-primary px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-white shadow-sm transition hover:opacity-90" %>
+        </div>
+      <% end %>
+
+      <div class="mt-8 text-center text-xs uppercase tracking-wide text-brand-muted">
+        <%= link_to t("devise.shared.links.sign_in"), new_session_path(resource_name), class: "text-brand-accent underline" %>
+      </div>
+    </div>
+  </div>
+</div>

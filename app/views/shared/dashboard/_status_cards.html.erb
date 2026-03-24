@@ -1,0 +1,10 @@
+<% items = local_assigns[:items] || [] %>
+<div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+  <% items.each do |item| %>
+    <div class="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
+      <p class="text-xs font-medium uppercase tracking-wide text-slate-400"><%= item[:label] %></p>
+      <p class="mt-2 text-lg font-semibold text-slate-900"><%= item[:title] %></p>
+      <p class="text-sm text-slate-500"><%= item[:subtitle] %></p>
+    </div>
+  <% end %>
+</div>

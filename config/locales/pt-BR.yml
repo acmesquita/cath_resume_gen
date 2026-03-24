@@ -1,0 +1,5 @@
+# Base locale (pt-BR): expand keys as screens are translated. Missing keys fall back to :en.
+pt-BR:
+  app:
+    name: "Cath Resume Gen"
+    name_short: "CathResume"

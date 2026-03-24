@@ -1,0 +1,8 @@
+<% content_for :title, t("dashboard.page_title") %>
+<%= render "shared/dashboard/page_header",
+      title: t("dashboard.welcome", name: @welcome_name),
+      subtitle: t("dashboard.subtitle") %>
+<%= render "shared/dashboard/status_cards", items: @status_items %>
+<%= render "shared/dashboard/key_metrics", metrics: @metrics %>
+<%= render "shared/dashboard/action_grid", actions: @actions %>
+<%= render "shared/dashboard/content_tip", text: t("dashboard.tip") %>

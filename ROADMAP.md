@@ -6,8 +6,8 @@ Ordem sugerida para entregar o MVP alinhado ao bootstrap em [.agents/rails-proje
 
 ## Fase 0 — Pré-requisitos
 
-- [ ] Ler [.agents/GLOBAL.md](.agents/GLOBAL.md) e a skill de bootstrap.
-- [ ] Confirmar nome do app Rails e módulo (ex.: `CathResumeGen`).
+- [x] Ler [.agents/GLOBAL.md](.agents/GLOBAL.md) e a skill de bootstrap.
+- [x] Confirmar nome do app Rails e módulo (ex.: `CathResumeGen`).
 
 ---
 
@@ -17,12 +17,12 @@ Concluir **antes** das funcionalidades de produto específicas do currículo.
 
 | # | Entrega | Skills / notas |
 |---|---------|----------------|
-| 1.1 | Rails + Docker Compose + PostgreSQL + `database.yml` via env + `.env.example` | `rails-docker-postgres` |
-| 1.2 | Devise + `User` + enum `role` (`guest`/`admin`) + seeds do admin + views de login (Tailwind) | `rails-devise-roles`, `rails-hotwire-tailwind-ui` (referência de login) |
-| 1.3 | Pundit + `ApplicationPolicy` + policies base (`UserPolicy`, `DashboardPolicy`) | `rails-pundit-authorization` |
-| 1.4 | Tailwind + Hotwire integrados; layout de autenticação | `rails-hotwire-tailwind-ui` |
-| 1.5 | Layout dashboard (sidebar, welcome, partials) + `DashboardController#show` | `rails-dashboard-shell` |
-| 1.6 | `Admin::UsersController` + CRUD de usuários + link na sidebar | `rails-admin-users-crud` |
+| 1.1 | [x] Rails + Docker Compose + PostgreSQL + `database.yml` via env + `.env.example` | `rails-docker-postgres` |
+| 1.2 | [x] Devise + `User` + enum `role` (`guest`/`admin`) + seeds do admin + views de login (Tailwind) | `rails-devise-roles`, `rails-hotwire-tailwind-ui` (referência de login) |
+| 1.3 | [x] Pundit + `ApplicationPolicy` + policies base (`UserPolicy`, `DashboardPolicy`) | `rails-pundit-authorization` |
+| 1.4 | [x] Tailwind + Hotwire integrados; layout de autenticação | `rails-hotwire-tailwind-ui` |
+| 1.5 | [x] Layout dashboard (sidebar, welcome, partials) + `DashboardController#show` | `rails-dashboard-shell` |
+| 1.6 | [x] `Admin::UsersController` + CRUD de usuários + link na sidebar | `rails-admin-users-crud` |
 
 **Checkpoint**: Login como admin e como guest; guest não acessa admin (403).
 
@@ -32,8 +32,8 @@ Concluir **antes** das funcionalidades de produto específicas do currículo.
 
 | # | Entrega | Skills / notas |
 |---|---------|----------------|
-| 2.1 | RuboCop/guia Rails, I18n base, rotas RESTful | `rails-style-guide-project` |
-| 2.2 | Padrão de service objects para lógica multi-etapa | `rails-service-objects` |
+| 2.1 | [x] RuboCop/guia Rails, I18n base, rotas RESTful | `rails-style-guide-project` |
+| 2.2 | [x] Padrão de service objects para lógica multi-etapa | `rails-service-objects` |
 
 **Checkpoint**: Novos arquivos seguem o padrão acordado.
 

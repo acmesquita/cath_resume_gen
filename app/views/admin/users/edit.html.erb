@@ -1,0 +1,6 @@
+<% content_for :title, t("admin.users.edit") %>
+<%= render "shared/dashboard/page_header", title: t("admin.users.edit"), subtitle: @user.email %>
+<%= render "form" %>
+<div class="mt-6">
+  <%= button_to t("actions.destroy", default: "Delete user"), admin_user_path(@user), method: :delete, form: { data: { turbo_confirm: t("confirm.destroy", default: "Are you sure?") } }, class: "text-sm text-red-600 hover:underline" %>
+</div>

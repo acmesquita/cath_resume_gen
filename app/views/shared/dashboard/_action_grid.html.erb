@@ -1,0 +1,11 @@
+<% actions = local_assigns[:actions] || [] %>
+<div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+  <% actions.each do |action| %>
+    <% opts = { class: "rounded-xl border-2 border-blue-600 py-4 text-center text-sm font-semibold text-blue-600 hover:bg-blue-50" } %>
+    <% if action[:method].present? %>
+      <%= button_to action[:label], action[:path], method: action[:method], **opts %>
+    <% else %>
+      <%= link_to action[:label], action[:path], opts %>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,20 @@
+<% content_for :title, t("admin.users.show.title") %>
+<%= render "shared/dashboard/page_header", title: @user.email, subtitle: t("admin.users.table.role") + ": #{@user.role}" %>
+<dl class="max-w-xl space-y-2 rounded-xl border border-slate-200 bg-white p-6 text-sm">
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("admin.users.table.email") %></dt>
+    <dd class="font-medium text-slate-900"><%= @user.email %></dd>
+  </div>
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("admin.users.table.role") %></dt>
+    <dd class="font-medium text-slate-900"><%= @user.role %></dd>
+  </div>
+  <div class="flex justify-between gap-4">
+    <dt class="text-slate-500"><%= t("admin.users.table.created") %></dt>
+    <dd class="text-slate-700"><%= l(@user.created_at, format: :long) %></dd>
+  </div>
+</dl>
+<div class="mt-6 flex gap-4">
+  <%= link_to t("admin.users.edit"), edit_admin_user_path(@user), class: "rounded-lg border border-brand-accent px-4 py-2 text-sm font-semibold text-brand-accent" %>
+  <%= link_to t("actions.back", default: "Back"), admin_users_path, class: "text-slate-600 hover:underline" %>
+</div>

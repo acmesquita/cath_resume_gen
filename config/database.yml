@@ -1,0 +1,47 @@
+# PostgreSQL. Versions 9.5 and up are supported.
+#
+# Configure using Gemfile: gem "pg"
+#
+# In Docker, set DATABASE_URL (see .env.example and docker-compose.yml).
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  <% if ENV["DATABASE_URL"].present? %>
+  url: <%= ENV["DATABASE_URL"] %>
+  <% else %>
+  database: cath_resume_gen_development
+  <% end %>
+
+test:
+  <<: *default
+  <% if ENV["DATABASE_URL_TEST"].present? %>
+  url: <%= ENV["DATABASE_URL_TEST"] %>
+  <% elsif ENV["DATABASE_URL"].present? %>
+  url: <%= ENV["DATABASE_URL"].sub(/cath_resume_gen_development/, "cath_resume_gen_test") %>
+  <% else %>
+  database: cath_resume_gen_test
+  <% end %>
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: cath_resume_gen_production
+    username: cath_resume_gen
+    password: <%= ENV["CATH_RESUME_GEN_DATABASE_PASSWORD"] %>
+  cache:
+    <<: *primary_production
+    database: cath_resume_gen_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: cath_resume_gen_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: cath_resume_gen_production_cable
+    migrations_paths: db/cable_migrate

@@ -1,0 +1,82 @@
+en:
+  app:
+    name: "Cath Resume Gen"
+    name_short: "CathResume"
+
+  activerecord:
+    attributes:
+      user:
+        email: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        role: "Role"
+
+  pundit:
+    not_authorized: "You are not authorized to perform this action."
+
+  errors:
+    forbidden:
+      title: "Access denied"
+      body: "You do not have permission to view this page."
+      back: "Back to dashboard"
+
+  dashboard:
+    page_title: "Dashboard"
+    welcome: "Welcome, %{name}"
+    subtitle: "Your overview and quick actions."
+    tip: "Tip: complete your resume profile to go live when the feature is ready."
+    nav:
+      menu: "Menu"
+      others: "Others"
+      dashboard: "Dashboard"
+      users: "Users"
+      sign_out: "Log out"
+    status:
+      active: "Status"
+      active_title: "Account active"
+      active_sub: "Signed in and ready"
+      profile: "Profile"
+      profile_title: "Resume"
+      profile_sub: "Coming in next phase"
+      visibility: "Visibility"
+      visibility_title: "Field controls"
+      visibility_sub: "Per-field visibility"
+      pdf: "Export"
+      pdf_title: "PDF parity"
+      pdf_sub: "Same as public view"
+    key_metrics:
+      title: "Key metrics (last 30 days)"
+      view_detailed: "View detailed metrics"
+    metrics:
+      profile_views: "Profile views"
+      edits: "Edits"
+      published: "Published"
+      soon: "Soon"
+      exports: "PDF exports"
+    actions:
+      edit_resume: "Edit resume"
+      preview: "Preview (soon)"
+      account: "Account settings"
+      help: "Help"
+
+  admin:
+    users:
+      title: "Users"
+      new: "New user"
+      edit: "Edit user"
+      table:
+        email: "Email"
+        role: "Role"
+        created: "Created"
+        actions: "Actions"
+      show:
+        title: "User"
+      form:
+        password_hint: "Leave blank to keep the current password"
+      flash:
+        created: "User created."
+        updated: "User updated."
+        destroyed: "User removed."
+        cannot_delete_self: "You cannot delete your own account."
+        cannot_delete_last_admin: "Cannot delete the last admin."
+        destroy_failed: "Could not remove the user."
